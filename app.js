@@ -6,8 +6,9 @@ const TXT = {
     notice: '【位置情報について】\n出勤・退勤のボタンを押した瞬間だけ、スマホの位置を記録します。' +
       'ずっと追跡することはありません。\n位置の許可が出たら「許可」を押してください。',
     inb: '出勤', inb2: 'Masuk Kerja', outb: '退勤', outb2: 'Pulang',
-    gps: '位置を取得中…', saved: '記録しました', sent: '送信済み',
+    gps: '位置を取得中…(最大30秒)', saved: '記録しました', sent: '送信済み',
     pending: '電波がないため、あとで自動で送ります', nogps: '(位置なし)', withgps: '(位置あり)',
+    dup: 'すでに記録があるため、今回の分は記録しませんでした。',
     left: '未送信', cnt: '件', allsent: '未送信はありません',
     e_code: 'コードが違います。', e_used: 'このコードはすでに使われています。管理者に連絡してください。',
     e_locked: '失敗が多いため、しばらく使えません。', e_net: '電波がありません。電波のある場所で登録してください。',
@@ -20,8 +21,9 @@ const TXT = {
     notice: '【Tentang lokasi】\nLokasi HP dicatat hanya saat tombol Masuk/Pulang ditekan. ' +
       'Tidak dilacak terus-menerus.\nJika muncul izin lokasi, tekan "Izinkan".',
     inb: 'Masuk Kerja', inb2: '出勤', outb: 'Pulang', outb2: '退勤',
-    gps: 'Mengambil lokasi…', saved: 'Tercatat', sent: 'Terkirim',
+    gps: 'Mengambil lokasi… (maks 30 detik)', saved: 'Tercatat', sent: 'Terkirim',
     pending: 'Tidak ada sinyal. Akan dikirim otomatis nanti', nogps: '(tanpa lokasi)', withgps: '(dengan lokasi)',
+    dup: 'Sudah tercatat sebelumnya, jadi yang ini tidak dicatat.',
     left: 'Belum terkirim', cnt: '', allsent: 'Semua sudah terkirim',
     e_code: 'Kode salah.', e_used: 'Kode sudah dipakai. Hubungi admin.',
     e_locked: 'Terlalu banyak gagal. Coba lagi nanti.', e_net: 'Tidak ada sinyal. Daftar di tempat yang ada sinyal.',
@@ -58,15 +60,22 @@ async function refreshStatus() {
   $('st').className = n > 0 ? 'ng' : '';
 }
 
-function getPos() {
+function posOnce(opt) {
   return new Promise(function (res) {
-    if (!navigator.geolocation) { res({}); return; }
     navigator.geolocation.getCurrentPosition(
       function (p) { res({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }); },
-      function () { res({}); },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      function () { res(null); },
+      opt
     );
   });
+}
+
+// まずGPSで20秒。だめなら、基地局やWi-Fiのざっくりした位置を10秒
+async function getPos() {
+  if (!navigator.geolocation) return {};
+  let p = await posOnce({ enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  if (!p) p = await posOnce({ enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 });
+  return p || {};
 }
 async function doFlush() {
   const r = await flushQueue();
@@ -104,7 +113,10 @@ async function punch(kind) {
 
   const r = await doFlush();
   if (!r.auth) {
-    if (r.left === 0) {
+    if (r.already > 0) {
+      $('msg').className = 'ng';
+      $('msg').textContent = label + ' ' + hhmm(t) + '\n' + T('dup');
+    } else if (r.left === 0) {
       $('msg').textContent = label + ' ' + hhmm(t) + ' ' + T('saved') + ' / ' + T('sent') + ' ' + gpsTxt;
     } else {
       $('msg').textContent = label + ' ' + hhmm(t) + ' ' + T('saved') + ' ' + gpsTxt + '\n' + T('pending');

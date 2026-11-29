@@ -1,6 +1,6 @@
 importScripts('db.js');
 
-const CACHE = 'kintai-v1';
+const CACHE = 'kintai-v2';
 const FILES = ['./', 'index.html', 'app.js', 'db.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {

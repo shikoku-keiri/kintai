@@ -32,9 +32,10 @@ function metaSet(k, v) { return dbDo('meta', 'readwrite', function (s) { return 
 // 保存してある打刻を、順番にサーバーへ送る
 async function flushQueue() {
   const key = await metaGet('key');
-  if (!key) return { sent: 0, left: 0, auth: false };
+  if (!key) return { sent: 0, left: 0, auth: false, already: 0 };
   const items = (await qAll()).sort(function (a, b) { return a.t - b.t; });
   let sent = 0;
+  let already = 0;
   let auth = false;
   for (let i = 0; i < items.length; i++) {
     const it = items[i];
@@ -50,7 +51,8 @@ async function flushQueue() {
       const j = await r.json();
       if (j.ok) {
         await qDel(it.id);
-        sent++;
+        if (j.status === 'already') already++;
+        else sent++;
       } else if (j.error === 'auth') {
         auth = true;
         break;
@@ -62,5 +64,5 @@ async function flushQueue() {
     }
   }
   const left = (await qAll()).length;
-  return { sent: sent, left: left, auth: auth };
+  return { sent: sent, left: left, auth: auth, already: already };
 }

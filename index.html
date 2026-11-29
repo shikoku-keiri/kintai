@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2e7d50">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>四国 勤怠</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: sans-serif; background: #f3f5f4; color: #222; }
+  header { background: #2e7d50; color: #fff; padding: 12px 16px; display: flex;
+           justify-content: space-between; align-items: center; }
+  header h1 { font-size: 18px; margin: 0; }
+  #lang { background: #fff; color: #2e7d50; border: 0; border-radius: 6px;
+          padding: 6px 10px; font-weight: bold; }
+  main { padding: 16px; max-width: 480px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .notice { font-size: 14px; line-height: 1.6; }
+  input { width: 100%; font-size: 28px; text-align: center; letter-spacing: 8px;
+          padding: 10px; border: 2px solid #ccc; border-radius: 8px; }
+  button.big { width: 100%; border: 0; border-radius: 14px; color: #fff;
+               font-size: 30px; font-weight: bold; padding: 26px 0; margin-bottom: 14px; }
+  button.big small { display: block; font-size: 15px; font-weight: normal; margin-top: 4px; }
+  #bin { background: #2e7d50; }
+  #bout { background: #d2691e; }
+  #breg { background: #2e7d50; font-size: 20px; padding: 14px 0; margin-top: 12px; }
+  button:disabled { opacity: 0.5; }
+  #name { font-size: 22px; font-weight: bold; }
+  #msg { font-size: 18px; font-weight: bold; min-height: 52px; line-height: 1.5; }
+  #st { font-size: 14px; color: #555; }
+  .ok { color: #2e7d50; }
+  .ng { color: #c62828; }
+  .hide { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">四国 勤怠</h1>
+  <button id="lang">Bahasa</button>
+</header>
+<main>
+  <div id="reg" class="hide">
+    <div class="card">
+      <p id="t_code" style="margin-top:0"></p>
+      <input id="code" type="tel" inputmode="numeric" maxlength="4" placeholder="0000">
+      <button id="breg" class="big"></button>
+      <p id="regmsg" class="ng"></p>
+    </div>
+    <div class="card notice" id="t_notice"></div>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="card"><div id="name"></div><div id="st"></div></div>
+    <button id="bin" class="big"></button>
+    <button id="bout" class="big"></button>
+    <div class="card"><div id="msg"></div></div>
+  </div>
+</main>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 importScripts('db.js');
 
-const CACHE = 'kintai-v4';
+const CACHE = 'kintai-v5';
 const FILES = ['./', 'index.html', 'app.js', 'leave.js', 'db.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -16,17 +16,16 @@ self.addEventListener('activate', function (e) {
   self.clients.claim();
 });
 
-// 保存した画面をすぐ出し、裏で最新版に更新する
+// 電波があれば必ず最新を取って保存し、電波がないときだけ保存した画面を出す
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(caches.open(CACHE).then(function (c) {
-    return c.match(e.request, { ignoreSearch: true }).then(function (hit) {
-      const net = fetch(e.request).then(function (res) {
-        if (res && res.ok) c.put(e.request, res.clone());
-        return res;
-      }).catch(function () { return hit; });
-      return hit || net;
+    return fetch(e.request, { cache: 'no-cache' }).then(function (res) {
+      if (res && res.ok) c.put(e.request, res.clone());
+      return res;
+    }).catch(function () {
+      return c.match(e.request, { ignoreSearch: true });
     });
   }));
 });

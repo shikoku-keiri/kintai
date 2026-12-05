@@ -36,6 +36,30 @@
            text-decoration: none; font-weight: bold; font-size: 18px; border-radius: 14px;
            padding: 16px 0; margin-top: 4px; }
   a.line small { display: block; font-size: 13px; font-weight: normal; margin-top: 2px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tabs button { flex: 1; border: 2px solid #2e7d50; background: #fff; color: #2e7d50;
+                 border-radius: 12px; font-size: 17px; font-weight: bold; padding: 10px 0; }
+  .tabs button small { display: block; font-size: 12px; font-weight: normal; }
+  .tabs button.on { background: #2e7d50; color: #fff; }
+  .lvbig { font-size: 22px; } .lvbig b { font-size: 40px; color: #2e7d50; }
+  .lvsub { font-size: 14px; color: #555; margin-top: 4px; }
+  .lvnone { font-size: 15px; line-height: 1.6; }
+  .calhd { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; }
+  .calhd button { border: 0; background: #e8efe9; border-radius: 8px; font-size: 20px; width: 48px; height: 40px; }
+  .calhd span { font-size: 18px; font-weight: bold; }
+  #lv_tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  #lv_tbl th { font-size: 12px; color: #666; padding: 4px 0; }
+  #lv_tbl td { padding: 2px; text-align: center; }
+  button.dd { width: 100%; aspect-ratio: 1; border: 0; border-radius: 8px; background: #fff;
+              font-size: 16px; font-weight: bold; color: #222; border: 1px solid #cfd8d2; }
+  button.dd.off { background: #eee; color: #aaa; border-color: #eee; }
+  button.dd.tk { background: #ffe9a8; color: #7a5a00; border-color: #ffe9a8; }
+  button.dd.sel { background: #2e7d50; color: #fff; border-color: #2e7d50; }
+  #lv_leg { font-size: 12px; color: #666; margin-top: 8px; }
+  #lv_seltxt { font-size: 17px; font-weight: bold; margin: 10px 0; }
+  #lv_go { background: #2e7d50; font-size: 22px; padding: 16px 0; margin: 0; }
+  .lvh { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 15px; }
+  .lvh .sst0 { color: #b26a00; font-weight: bold; } .lvh .sst1 { color: #2e7d50; font-weight: bold; } .lvh .sst2 { color: #c62828; font-weight: bold; }
   .hide { display: none; }
 </style>
 </head>
@@ -48,7 +72,7 @@
   <div id="reg" class="hide">
     <div class="card">
       <p id="t_code" style="margin-top:0"></p>
-      <input id="code" type="tel" inputmode="numeric" maxlength="4" placeholder="0000">
+      <input id="code" type="tel" inputmode="numeric" maxlength="2" placeholder="00">
       <button id="breg" class="big"></button>
       <p id="regmsg" class="ng"></p>
     </div>
@@ -57,13 +81,30 @@
 
   <div id="app" class="hide">
     <div class="card"><div id="name"></div><div id="st"></div></div>
-    <button id="bin" class="big"></button>
-    <button id="bout" class="big"></button>
-    <div class="card"><div id="msg"></div></div>
+    <div class="tabs"><button id="tab_p" class="on"></button><button id="tab_l"></button></div>
+    <div id="pv">
+      <button id="bin" class="big"></button>
+      <button id="bout" class="big"></button>
+      <div class="card"><div id="msg"></div></div>
+    </div>
+    <div id="lv" class="hide">
+      <div class="card" id="lv_sum"></div>
+      <div class="card" id="lv_cal_card">
+        <div id="lv_pick" style="font-weight:bold"></div>
+        <div class="calhd"><button id="lv_prev">◀</button><span id="lv_ym"></span><button id="lv_next">▶</button></div>
+        <table id="lv_tbl"></table>
+        <div id="lv_leg"></div>
+        <div id="lv_seltxt"></div>
+        <button id="lv_go" class="big"></button>
+      </div>
+      <div class="card"><div id="lv_msg" style="font-weight:bold;min-height:24px;line-height:1.5"></div></div>
+      <div class="card"><div id="lv_ht" style="font-weight:bold"></div><div id="lv_hist"></div></div>
+    </div>
   </div>
   <a class="line" href="https://line.me/R/ti/p/@533eters">LINEに戻る<small>Kembali ke LINE</small></a>
 </main>
 <script src="db.js"></script>
+<script src="leave.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

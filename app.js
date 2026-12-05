@@ -1,7 +1,7 @@
 const TXT = {
   ja: {
     title: '四国 勤怠', lang: 'Bahasa',
-    code: '登録コード(4桁の数字)を入れてください。',
+    code: '登録コード(2桁の数字)を入れてください。',
     reg: '登録する',
     notice: '【位置情報について】\n出勤・退勤のボタンを押した瞬間だけ、スマホの位置を記録します。' +
       'ずっと追跡することはありません。\n位置の許可が出たら「許可」を押してください。',
@@ -16,7 +16,7 @@ const TXT = {
   },
   id: {
     title: 'Absensi Shikoku', lang: '日本語',
-    code: 'Masukkan kode pendaftaran (4 angka).',
+    code: 'Masukkan kode pendaftaran (2 angka).',
     reg: 'Daftar',
     notice: '【Tentang lokasi】\nLokasi HP dicatat hanya saat tombol Masuk/Pulang ditekan. ' +
       'Tidak dilacak terus-menerus.\nJika muncul izin lokasi, tekan "Izinkan".',
@@ -47,6 +47,7 @@ function applyLang() {
   $('bin').innerHTML = T('inb') + '<small>' + T('inb2') + '</small>';
   $('bout').innerHTML = T('outb') + '<small>' + T('outb2') + '</small>';
   refreshStatus();
+  if (window.lvApplyLang) lvApplyLang();
 }
 
 function hhmm(t) {
@@ -164,6 +165,7 @@ async function start() {
   $('app').classList.remove('hide');
   $('name').textContent = (await metaGet('name')) || '';
   await refreshStatus();
+  if (window.lvInit) lvInit();
   if (navigator.onLine) doFlush();
 }
 

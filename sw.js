@@ -1,7 +1,7 @@
 importScripts('db.js');
 
-const CACHE = 'kintai-v3';
-const FILES = ['./', 'index.html', 'app.js', 'db.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'kintai-v4';
+const FILES = ['./', 'index.html', 'app.js', 'leave.js', 'db.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));
